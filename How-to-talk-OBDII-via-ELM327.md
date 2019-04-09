@@ -7,13 +7,17 @@ I purchased an ELM327L directly from the manufacturer in Canada. I avoided the t
 
 When I started to look at the pi's serial port offerings, I got confused. Here's my take on it, from https://www.raspberrypi.org/documentation/configuration/uart.md
 
-There are two UARTs: a PL011 (aka "full") and a cut down "mini". The full is (by default) used for Bluetooth on the zero W. To use the mini, you need to do two things:
+There are two UARTs: a PL011 (aka "full") and a cut down "mini". The full is (by default) used for Bluetooth on the zero W. I want to investigate Bluetooth eventually, so I decided to leave the full UART alone.
 
-Reduce the pi's core_freq on of the GPU to 250MHz from its default of 400MHz. Do this by adding enable_uart=1 to config.txt. I'm not sure of the side effects, if any. Something will be slower, I presume. We'll have to wait and see.
+To use the mini, I had to do two things:
 
-You must also tell Raspbian not to use the mini for Linux console access. You can do this by editing /boot/cmdline.txt directly, removing the text console=serial0,115200 (but leaving the rest of the line intact).
+* reduce the pi's core_freq on of the GPU to 250MHz from its default of 400MHz. Do this by adding enable_uart=1 to config.txt. I'm not sure of the side effects, if any. Something will be slower, I presume. We'll have to wait and see.
 
-I was able to do both these things with raspi-config. Select options 5 & 6. After a reboot, I could see /dev/ttyS0 and its symlink /dev/serial0.
+* tell Raspbian not to use the mini for Linux console access. You can do this by editing /boot/cmdline.txt directly, removing the text console=serial0,115200 (but leaving the rest of the line intact).
+
+I was able to do both these things with raspi-config, using options 5 & 6.
+
+After a reboot, I could see /dev/ttyS0 and its symlink /dev/serial0.
 
 The mini's transmit and receive pins are GPIO pins 14 & 15, which translate to pins 8 & 10 on the GPIO header.
 
