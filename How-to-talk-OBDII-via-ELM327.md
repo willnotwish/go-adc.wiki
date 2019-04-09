@@ -23,4 +23,7 @@ The mini's transmit and receive pins are GPIO pins 14 & 15, which translate to p
 
 **Note.** When I accessed the pi via a Docker container, I was unable to see the /dev/serial0 symlink, but I could access /dev/ttyS0 OK using minicom. I shorted pins 14 & 15 together, and I could see the output transmitted back to the input.
 
-Hopefully, by using the mini UART for ELM327 comms, I can still use Bluetooth to control the pi (should I develop this idea further) in real time.
+## RS232 hardware interface
+In order to generate the RS232 signals at suitable voltage levels, I decided to use an [ADM3202 line driver/receiver](https://www.analog.com/media/en/technical-documentation/data-sheets/ADM3202_3222_1385.pdf).
+
+To check it was working, I repeated the loopback test, but this time at the RS232 level. Then I tried two minicom sessions: one using /dev/ttyS0 (the mini uart), and the other using my FTDI serial port dongle /dev/ttyUSB0. I checked that the two could communicate OK, using a null modem (crossover) cable.
