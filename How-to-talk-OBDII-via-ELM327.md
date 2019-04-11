@@ -35,3 +35,12 @@ First, I used a breadboard to get something going quickly. Later I made a more p
 ![ADM3202 serial port driver](https://github.com/willnotwish/go-adc/blob/master/docs/images/serial-port-hardware.jpg)
 
 ![ADM3202 hooked up to pi 0w](https://github.com/willnotwish/go-adc/blob/master/docs/images/adm3202-connected-to-pi-0w.jpg)
+
+## Initial software development
+
+I decided not to use Go, but to try some serial port programming using node.js. Let's see how it goes. I found a couple of useful libraries to get me started:
+
+- https://serialport.io/en/
+- https://github.com/EricSmekens/node-serial-obd
+
+First up, get talking to the serial port in loopback using js. Kind of a hello world...
