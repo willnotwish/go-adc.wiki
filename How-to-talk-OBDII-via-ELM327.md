@@ -34,3 +34,4 @@ First, I used a breadboard to get something going quickly. Later I made a more p
 
 ![ADM3202 serial port driver](https://github.com/willnotwish/go-adc/blob/master/docs/images/serial-port-hardware.jpg)
 
+![ADM3202 hooked up to pi 0w](https://github.com/willnotwish/go-adc/blob/master/docs/images/adm3202-connected-to-pi-0w.jpg)
