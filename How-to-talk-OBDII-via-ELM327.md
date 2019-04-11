@@ -5,7 +5,7 @@ I purchased an ELM327L directly from the manufacturer in Canada. I avoided the t
 
 I rigged up an RS232 interface made from discrete components as suggested in the ELM data sheet and tested it using my FTDI USB-to-serial cable. It worked OK.
 
-## Serial communications using the Raspberry pi
+## Serial communication using the Raspberry pi
 
 When I started to look at the pi's serial port offerings, I got confused. Here's my take on it, from https://www.raspberrypi.org/documentation/configuration/uart.md
 
@@ -29,3 +29,8 @@ The mini's transmit and receive pins are GPIO pins 14 & 15, which translate to p
 In order to generate the RS232 signals at suitable voltage levels, I decided to use an [ADM3202 line driver/receiver](https://www.analog.com/media/en/technical-documentation/data-sheets/ADM3202_3222_1385.pdf).
 
 To check it was working, I repeated the loopback test, but this time at the RS232 level. Then I tried two minicom sessions: one using /dev/ttyS0 (the mini uart), and the other using my FTDI serial port /dev/ttyUSB0. I checked that the two could communicate OK, using a null modem (crossover) cable.
+
+First, I used a breadboard to get something going quickly. Later I made a more permanent version using a small prototype board needing soldering, some thin wire and a lot of patience. Here you can see it hooked up to the pi zero w.
+
+
+
