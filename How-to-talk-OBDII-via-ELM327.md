@@ -32,5 +32,5 @@ To check it was working, I repeated the loopback test, but this time at the RS23
 
 First, I used a breadboard to get something going quickly. Later I made a more permanent version using a small prototype board needing soldering, some thin wire and a lot of patience. Here you can see it hooked up to the pi zero w.
 
-
+![ADM3202 serial port driver](https://github.com/willnotwish/go-adc/blob/master/docs/images/serial-port-hardware.jpg)
 
